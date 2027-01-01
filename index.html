@@ -1,113 +1,1115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<title>Snap &amp; Fix — Repair Companion</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Snap &amp; Fix</title>
 <style>
-:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--card2:#263449;--muted:#94a3b8;--text:#f8fafc;--amber:#f59e0b;--green:#10b981;--line:#334155;--red:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-header{position:sticky;top:0;z-index:10;background:#111d32ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:850;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--amber)}.zipbox{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.zipbox input{width:82px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--text);font-weight:700;letter-spacing:1px}
-main{max-width:760px;margin:auto;padding:18px 14px calc(88px + env(safe-area-inset-bottom))}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber);font-weight:800}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 2px 16px}.pagehead h1{font-size:25px;line-height:1.15;margin:3px 0}.sub{color:var(--muted);font-size:13px;margin:3px 0}
-.card{background:var(--card);border:1px solid #2b3a50;border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 8px 24px #02061722}.card h2,.card h3{margin:0 0 9px}.card h2{font-size:17px}.card h3{font-size:14px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
-.pills{display:flex;gap:7px;overflow:auto;padding:2px 0 7px}.pill,.chip,.btn{border:1px solid var(--line);background:#263449;border-radius:999px;padding:10px 15px;min-height:44px;font-weight:700;white-space:nowrap}.pill.active{background:var(--amber);border-color:var(--amber);color:#1c1917}.chip{font-size:12px;padding:7px 11px;min-height:36px}.btn{border-radius:12px;padding:11px 14px;min-height:48px}.btn.primary{background:var(--amber);color:#1c1917;border-color:var(--amber)}.btn.green{background:var(--green);color:#052e24;border-color:var(--green)}.btn.ghost{background:transparent}.btn.danger{border-color:#7f1d1d;color:#fecdd3}
-label{display:block;font-size:12px;color:#cbd5e1;font-weight:700;margin:10px 0 5px}input[type=text],input[type=number],select,textarea{width:100%;background:#111c30;border:1px solid #3a4a61;color:var(--text);border-radius:11px;padding:12px;min-height:46px}select,select option{color:#f8fafc;background:#0f172a}textarea{min-height:90px;resize:vertical}
-.warning{background:#f59e0b;color:#241707;border-radius:13px;padding:13px 14px;margin:12px 0;font-weight:700}.warning strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}.safetytext{font-weight:600;font-size:13px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price{font-size:21px;font-weight:850}.price small{font-size:11px;color:var(--muted);font-weight:600}.list{padding:0;margin:0;list-style:none}.list li{padding:9px 0;border-bottom:1px solid #334155}.list li:last-child{border:0}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #334155}.checkrow input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}.step.done span{text-decoration:line-through;color:var(--muted)}.progress{height:7px;background:#0f172a;border-radius:9px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--green);width:0}
-.upload{border:1px dashed #64748b;border-radius:14px;padding:14px;text-align:center;background:#152238}.upload input{max-width:100%;margin-top:9px}.preview{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px}.hidden{display:none!important}
-.stat{font-size:24px;font-weight:850}.store{display:flex;gap:12px;align-items:flex-start}.storeicon{width:42px;height:42px;border-radius:12px;background:#334155;display:grid;place-items:center;font-size:20px;flex:none}.store a{color:#fbbf24;text-decoration:none}.entry{border-bottom:1px solid var(--line);padding:12px 0}.entry:last-child{border:0}.tag{font-size:10px;font-weight:800;border-radius:7px;background:#334155;padding:4px 7px;color:#cbd5e1}.empty{color:var(--muted);text-align:center;padding:22px}.bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#111d32f5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.tab{border:0;background:none;color:#94a3b8;min-height:58px;border-radius:12px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.tab b{font-size:19px;line-height:1}.tab.active{color:var(--amber);background:#263449}
-details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}summary{cursor:pointer;font-weight:750;min-height:38px;display:flex;align-items:center}.mono{font-family:ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere}.divider{height:1px;background:var(--line);margin:13px 0}.inline{display:inline-block}.right{text-align:right}
-@media(min-width:600px){main{padding:24px 20px}.grid2{grid-template-columns:1fr 1fr}.bottom{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #162033;
+    --line: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --emerald: #10b981;
+    --emerald-bg: rgba(16, 185, 129, 0.14);
+    --blue: #38bdf8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .zip-wrap { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .zip-wrap input {
+    width: 86px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 10px; font-size: 17px; }
+  h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--amber); color: #0f172a; border-color: var(--amber); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.selected { border-color: var(--amber); color: var(--amber); }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+  input[type="text"], input[type="number"], input[type="date"], textarea, select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+  }
+  select option { background: var(--bg); color: var(--text); }
+  textarea { min-height: 92px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 440px) { .row { grid-template-columns: 1fr; } }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-amber { background: var(--amber); color: #0f172a; border-color: var(--amber); }
+  .btn-emerald { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .safety {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    color: #fde68a;
+    font-size: 14px;
+  }
+  .safety strong { color: var(--amber); display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .check-item.done { border-color: var(--emerald); background: var(--emerald-bg); color: #d1fae5; }
+  .check-box {
+    flex: 0 0 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 6px;
+    border: 2px solid var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .check-item.done .check-box { background: var(--emerald); border-color: var(--emerald); color: #052e16; }
+  .photo-box {
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--bg);
+    margin-top: 10px;
+  }
+  .photo-preview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 8px;
+    display: block;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card2);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .price-big { font-size: 22px; font-weight: 800; margin: 4px 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .list-clean { margin: 0 0 12px; padding-left: 18px; font-size: 14px; }
+  .list-clean li { margin-bottom: 6px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(15, 23, 42, 0.98);
+    border-top: 1px solid var(--line);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  nav button {
+    min-height: 50px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+  }
+  nav button.active { color: var(--amber); }
+  nav button span.ico { font-size: 18px; line-height: 1; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: var(--emerald);
+    color: #052e16;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    z-index: 50;
+    display: none;
+  }
+  .toast.show { display: block; }
+  .log-entry {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .log-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .small-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
-<header><div class="brand">Snap <span>&amp;</span> Fix</div><div class="zipbox">ZIP <input id="zip" type="text" inputmode="numeric" maxlength="5" aria-label="ZIP code" value="72936"></div></header>
+<header>
+  <div class="brand">Snap &amp; Fix</div>
+  <div class="zip-wrap">
+    <span>ZIP</span>
+    <input id="zipInput" type="text" inputmode="numeric" maxlength="5" aria-label="ZIP code" />
+  </div>
+</header>
+
 <main>
-<section class="view active" id="diagnose">
- <div class="pagehead"><div><div class="eyebrow">Repair companion</div><h1>Diagnose it.</h1><p class="sub">Choose a guide and work through it safely.</p></div><span class="tag">10 guides</span></div>
- <div class="pills" id="categoryPills"><button class="pill active" data-cat="House">House</button><button class="pill" data-cat="Auto">Auto</button><button class="pill" data-cat="Appliance">Appliance</button></div>
- <div class="card"><label for="repairSelect">Repair guide</label><select id="repairSelect"></select><div class="pills" id="quickPicks"></div>
- <div class="upload"><b>📷 Add a repair photo</b><div class="small muted">Optional — attach a photo for your own reference or pro summary.</div><input type="file" id="photoInput" accept="image/*" capture="environment"><img id="photoPreview" class="preview hidden" alt="Selected repair photo"><button class="btn ghost hidden" id="removePhoto" type="button">Remove photo</button></div>
- <div class="grid2"><div><label for="modelInput">Model / vehicle</label><input id="modelInput" type="text" placeholder="Model or vehicle"></div><div><label for="symptomInput">Symptom / notes</label><input id="symptomInput" type="text" placeholder="What are you noticing?"></div></div></div>
- <div class="warning"><strong>⚠ Safety warning</strong><div id="safetyText" class="safetytext"></div></div>
- <div class="card"><h2>Likely causes</h2><ol class="list" id="causes"></ol></div>
- <div class="card"><h2>Tools checklist</h2><div id="tools"></div></div>
- <div class="card"><div class="row between"><h2>Repair steps</h2><span class="tag" id="stepCount">0 / 0 complete</span></div><div class="progress"><i id="stepProgress"></i></div><div id="steps"></div></div>
- <div class="card"><h2>Old vs. new part sanity check</h2><p id="sanityText" class="sub"></p><label class="checkrow"><input type="checkbox" id="sanityCheck"><span>I compared the old and replacement part before installation.</span></label></div>
- <div class="card"><h2>Ready for the next step?</h2><div class="row wrap"><button class="btn primary grow" id="toParts">View matching part →</button><button class="btn grow" id="toPro">Get pro help →</button></div></div>
-</section>
-<section class="view" id="parts">
- <div class="pagehead"><div><div class="eyebrow">Parts &amp; sourcing</div><h1>Find the part.</h1><p class="sub">Estimates only — call the store to confirm price and availability.</p></div></div>
- <div class="card"><label for="partSelect">Select repair / part</label><select id="partSelect"></select><div class="divider"></div><div class="row between"><div><div class="eyebrow">Part number</div><h2 id="partNumber"></h2><p id="partName" class="sub"></p></div><span class="tag" id="partCategory"></span></div>
- <div class="grid2"><div><div class="muted small">Est. pickup</div><div class="price" id="pickupPrice"></div></div><div><div class="muted small">Est. ship</div><div class="price" id="shipPrice"></div></div></div></div>
- <div class="card"><div class="row between"><h2>Pickup Today</h2><span class="tag">Call to confirm</span></div><div id="storeCard" class="store"></div><p class="small muted">Local store details are provided for convenience. Prices and shelf stock are not live-verified.</p><div class="row wrap"><a id="storeCall" class="btn primary grow" href="tel:4799968955">Call store</a><a id="storeMap" class="btn grow" target="_blank" rel="noopener">Directions</a></div></div>
- <div class="card"><h2>Ship (2–3 Days)</h2><div class="row between"><div><div class="price" id="shipCardPrice"></div><div class="small muted">Estimated shipping option</div></div><button class="btn" id="shipLog">Log shipping interest</button></div></div>
- <div class="card"><h2>Local Salvage / Indie Supply</h2><p id="salvageNote" class="sub"></p><button class="btn" id="salvageLog">Log salvage inquiry</button></div>
- <div class="card"><h2>Part activity</h2><p class="sub">Clicks and sourcing actions on this device.</p><details><summary>Click Analytics</summary><div id="analytics"></div><div class="row wrap"><button class="btn" id="exportClicks">Export JSON</button><button class="btn ghost" id="clearClicks">Clear analytics</button></div></details></div>
-</section>
-<section class="view" id="logbook">
- <div class="pagehead"><div><div class="eyebrow">Your repair history</div><h1>Logbook.</h1><p class="sub">Track jobs, parts, and what you spent.</p></div></div>
- <div class="card"><div class="row between"><div><div class="muted small">Total dollars spent</div><div class="stat" id="totalSpent">$0.00</div></div><span class="tag" id="entryCount">0 entries</span></div></div>
- <div class="pills" id="logFilters"><button class="pill active" data-filter="All">All</button><button class="pill" data-filter="House">House</button><button class="pill" data-filter="Auto">Auto</button><button class="pill" data-filter="Appliance">Appliance</button></div>
- <div class="card"><h2>Add an entry</h2><label for="entryTitle">Repair / purchase</label><input id="entryTitle" type="text" placeholder="e.g. Replaced washer drain pump"><div class="grid2"><div><label for="entryCategory">Category</label><select id="entryCategory"><option>House</option><option>Auto</option><option>Appliance</option></select></div><div><label for="entryCost">Amount spent ($)</label><input id="entryCost" type="number" min="0" step=".01" placeholder="0.00"></div></div><button class="btn primary" id="addEntry" style="width:100%;margin-top:12px">Add to logbook</button></div>
- <div class="card"><h2>Repair entries</h2><div id="entries"></div></div>
-</section>
-<section class="view" id="pro">
- <div class="pagehead"><div><div class="eyebrow">Know when to call</div><h1>Pro Help.</h1><p class="sub">Send a concise repair brief to a qualified local pro.</p></div></div>
- <div class="warning"><strong>Safety first</strong>If the job involves uncertain electrical work, fuel, structural support, or a safety-critical brake issue, stop and contact a qualified professional.</div>
- <div class="card"><div class="row between"><h2>Repair summary</h2><span class="tag" id="tradeTag">Handyman</span></div><div id="proPhotoWrap"></div><label for="proModel">Model / vehicle</label><input id="proModel" type="text"><label for="proSymptom">Symptom</label><textarea id="proSymptom"></textarea><label for="proPart">Part number</label><input id="proPart" type="text"><label for="proZip">ZIP code</label><input id="proZip" type="text" inputmode="numeric" maxlength="5"><label for="proExtra">Additional details</label><textarea id="proExtra" placeholder="When did it start? What have you checked?"></textarea>
- <div class="row wrap" style="margin-top:12px"><button class="btn primary grow" id="copySummary">Copy Summary</button><a class="btn grow" id="smsLink" href="sms:">Open SMS</a><a class="btn grow" id="emailLink" href="mailto:">Open Email</a></div><p class="small muted">Your device opens its messaging or email app. Add the professional's contact details before sending.</p></div>
-</section>
+  <section id="view-diagnose" class="view active">
+    <div class="eyebrow">Any House, Auto, or Appliance</div>
+    <h1>Diagnose it.</h1>
+    <p class="sub">Type any model, part, or symptom — or tap an example guide below.</p>
+
+    <div class="pills" id="catPills">
+      <button type="button" class="pill active" data-cat="House">House</button>
+      <button type="button" class="pill" data-cat="Auto">Auto</button>
+      <button type="button" class="pill" data-cat="Appliance">Appliance</button>
+    </div>
+
+    <div class="card">
+      <h3>Example guides (optional)</h3>
+      <div class="chips" id="exampleChips"></div>
+
+      <label for="assetInput" id="assetLabelEl">Fixture / System / Brand</label>
+      <input id="assetInput" type="text" placeholder="e.g. Kitchen faucet, 2012 Toyota Camry, Whirlpool washer" />
+
+      <div class="row">
+        <div>
+          <label for="partInput">Part name or number (optional)</label>
+          <input id="partInput" type="text" placeholder="e.g. Moen 1225, alternator" />
+        </div>
+        <div>
+          <label for="symptomInput">Symptom / problem</label>
+          <input id="symptomInput" type="text" placeholder="e.g. dripping, squealing, won't spin" />
+        </div>
+      </div>
+
+      <div class="photo-box">
+        <label for="photoInput" style="margin-top:0;">Repair or tag photo (optional)</label>
+        <input id="photoInput" type="file" accept="image/*" />
+        <div id="photoPreviewWrap"></div>
+      </div>
+
+      <button type="button" class="btn btn-amber" id="buildPlanBtn" style="margin-top:12px;">Build Repair &amp; Parts Plan</button>
+    </div>
+
+    <div id="planOutput"></div>
+  </section>
+
+  <section id="view-parts" class="view">
+    <div class="eyebrow">Parts &amp; Sourcing</div>
+    <h1>Find the part.</h1>
+    <p class="sub">Search any part number, name, or vehicle/model. Preset prices are estimates — call to confirm live shelf stock.</p>
+
+    <div class="card">
+      <label for="partsSearchInput" style="margin-top:0;">Part name, number, or vehicle/model</label>
+      <input id="partsSearchInput" type="text" placeholder="e.g. 2012 Camry alternator, Moen 1225, W10876600" />
+      <h3 style="margin-top:12px;">Saved preset parts</h3>
+      <div class="chips" id="partsPresetChips"></div>
+    </div>
+
+    <div id="partsCards"></div>
+
+    <div class="card">
+      <button type="button" class="btn" id="toggleAnalyticsBtn">Show Click Analytics</button>
+      <div id="analyticsPanel" style="display:none; margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <section id="view-logbook" class="view">
+    <div class="eyebrow">Maintenance History</div>
+    <h1>Logbook.</h1>
+    <p class="sub" id="logSummary">Track every House, Auto, and Appliance repair in one place.</p>
+
+    <div class="pills" id="logFilterPills">
+      <button type="button" class="pill active" data-filter="All">All</button>
+      <button type="button" class="pill" data-filter="House">House</button>
+      <button type="button" class="pill" data-filter="Auto">Auto</button>
+      <button type="button" class="pill" data-filter="Appliance">Appliance</button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h2 style="margin:0;">Add repair entry</h2>
+        <button type="button" class="small-btn" id="prefillLogBtn">Use active repair</button>
+      </div>
+      <div class="row">
+        <div>
+          <label for="logCat">Category</label>
+          <select id="logCat">
+            <option value="House">House</option>
+            <option value="Auto">Auto</option>
+            <option value="Appliance">Appliance</option>
+          </select>
+        </div>
+        <div>
+          <label for="logDate">Date</label>
+          <input id="logDate" type="date" />
+        </div>
+      </div>
+      <label for="logAsset">Asset / vehicle / appliance</label>
+      <input id="logAsset" type="text" placeholder="e.g. 2014 Chevy Impala 3.6L" />
+      <div class="row">
+        <div>
+          <label for="logPart">Part number / name</label>
+          <input id="logPart" type="text" placeholder="e.g. K060956" />
+        </div>
+        <div>
+          <label for="logCost">Cost paid ($)</label>
+          <input id="logCost" type="number" step="0.01" inputmode="decimal" placeholder="0.00" />
+        </div>
+      </div>
+      <label for="logNotes">Notes</label>
+      <input id="logNotes" type="text" placeholder="What fixed it or what to check next" />
+      <button type="button" class="btn btn-emerald" id="saveLogBtn" style="margin-top:12px;">Save to Logbook</button>
+    </div>
+
+    <div id="logList"></div>
+  </section>
+
+  <section id="view-pro" class="view">
+    <div class="eyebrow">Skip the Mystery Trip Fee</div>
+    <h1>Send to a pro.</h1>
+    <p class="sub">Share the asset, symptom, part lookup, and photo so quotes come back accurate.</p>
+
+    <div class="card">
+      <div class="badge" id="proTradeBadge">Recommended trade: Handyman / Plumber / Electrician</div>
+      <div id="proPhotoSlot" style="margin-top:10px;"></div>
+      <label for="proSummary">Editable quote summary</label>
+      <textarea id="proSummary" rows="7"></textarea>
+      <button type="button" class="btn btn-amber" id="copyProBtn" style="margin-top:10px;">Copy Quote Summary</button>
+      <div class="btn-row">
+        <a class="btn" id="smsProLink" href="sms:">Open SMS</a>
+        <a class="btn" id="mailProLink" href="mailto:">Open Email</a>
+      </div>
+    </div>
+  </section>
 </main>
-<nav class="bottom" aria-label="Main navigation"><button class="tab active" data-view="diagnose"><b>⌕</b>Diagnose</button><button class="tab" data-view="parts"><b>⚙</b>Parts</button><button class="tab" data-view="logbook"><b>▤</b>Logbook</button><button class="tab" data-view="pro"><b>＋</b>Pro Help</button></nav>
+
+<nav>
+  <button type="button" class="active" data-tab="diagnose"><span class="ico">&#128269;</span><span>Diagnose</span></button>
+  <button type="button" data-tab="parts"><span class="ico">&#9881;</span><span>Parts</span></button>
+  <button type="button" data-tab="logbook"><span class="ico">&#128211;</span><span>Logbook</span></button>
+  <button type="button" data-tab="pro"><span class="ico">+</span><span>Pro Help</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const repairs = [
-{id:1,category:"House",type:"Plumbing",title:"Under-sink P-trap slow leak",part:"PP9704",partName:"1-1/2 in. slip-joint washer & P-trap kit",pickup:9.98,ship:8.49,safety:"Shut off sink angle stops and place a bucket underneath.",tools:["Adjustable wrench","Slip-joint pliers","Bucket","Towel","Replacement P-trap kit"],causes:["Loose slip-joint nut","Worn or displaced washer","Cracked or misaligned P-trap"],steps:["Place a bucket beneath the trap and shut off the sink angle stops if needed.","Loosen the slip-joint nuts and carefully remove the trap.","Inspect the washers, threads, and trap body for wear or cracks.","Fit the correct washers and align the replacement trap without cross-threading.","Hand-tighten nuts, snug gently with pliers, then run water and check for leaks."],estSalvageNote:"Ask a local plumbing supply or salvage shop for a compatible 1-1/2 in. trap and slip-joint washer set. Match material and dimensions.",sanityCheck:"Compare trap diameter, length, nut thread, washer shape, and outlet alignment. Confirm the replacement matches the old assembly before fitting."},
-{id:2,category:"House",type:"Electrical",title:"GFCI outlet won't reset",part:"GFTR15-W",partName:"15A Tamper-Resistant GFCI Receptacle",pickup:19.97,ship:16.50,safety:"Turn off branch breaker and verify zero voltage with a non-contact tester before touching wires.",tools:["Non-contact voltage tester","Insulated screwdriver","Wire stripper","Safety glasses","Replacement 15A GFCI"],causes:["Downstream outlet or appliance fault","GFCI has no line power or is miswired","GFCI receptacle has failed"],steps:["Unplug devices on the protected circuit and check for moisture or visible damage.","Turn off the branch breaker and verify the outlet is de-energized with a tester.","If wiring is unfamiliar or the tester indicates voltage, stop and call an electrician.","Have a qualified person verify line/load connections and replace a failed device.","Restore power and test reset and test buttons according to the device instructions."],estSalvageNote:"Electrical salvage should be avoided for protective devices. Source a new, listed GFCI from an electrical supply house.",sanityCheck:"Match 15A rating, tamper-resistant feature, grounding, terminal layout, and line/load markings. Use a new listed device, not a used safety receptacle."},
-{id:3,category:"House",type:"HVAC",title:"Weak airflow / frozen evaporator coil",part:"FPR 5",partName:"16x25x1 MERV 8 Pleated Filter",pickup:8.98,ship:7.99,safety:"Turn system off at thermostat before opening filter rack; let ice melt naturally.",tools:["Correct-size air filter","Towels","Flashlight","Thermostat manual","Screwdriver (if filter cover requires it)"],causes:["Dirty or restrictive air filter","Blocked return or supply vents","Low airflow from blower or duct issue","Refrigerant or evaporator issue requiring HVAC service"],steps:["Set the system to off at the thermostat and allow the coil to thaw naturally.","Check the filter size and airflow arrow, then replace a dirty filter.","Make sure return grilles and supply registers are open and unobstructed.","Restart only after ice has fully melted; monitor airflow and cooling.","If icing returns or airflow remains weak, turn system off and call an HVAC technician."],estSalvageNote:"Check an HVAC supply house for a correctly sized 16x25x1 MERV 8 filter. Avoid unknown or damaged used filters.",sanityCheck:"Compare exact length, width, thickness, MERV rating, and airflow direction arrow before installing."},
-{id:4,category:"Auto",type:"2014 Chevy Impala 3.6L",title:"Serpentine belt squeal / replacement belt too short",part:"K060956 / 6PK2428",partName:"6-rib, 95.6 in. belt",pickup:34.99,ship:24.79,safety:"Engine off and cool; keep hands clear of pulleys; disconnect negative battery terminal.",tools:["Vehicle-specific belt routing diagram","Serpentine belt tool","Socket set","Flashlight","Safety glasses"],causes:["Incorrect belt length or rib count","Worn or seized idler/tensioner pulley","Accessory pulley misalignment or bearing failure"],steps:["Park safely, switch engine off, allow it to cool, and secure the vehicle.","Photograph or note the belt routing before removal.","Verify the replacement belt part number, rib count, and length against vehicle fitment.","Release tension using the correct tool and remove the old belt; inspect pulleys by hand with engine off.","Route the new belt per the diagram, confirm every rib is seated, then release tension slowly.","Start briefly from a safe distance and check tracking; stop if the belt walks or squeals."],estSalvageNote:"A reputable independent parts supplier may cross-reference the belt by VIN. Avoid used belts; inspect tensioner and idlers separately.",sanityCheck:"Compare rib count, effective length, routing, and exact engine/vehicle fitment. Do not force a belt that appears too short."},
-{id:5,category:"Auto",type:"2000 Lexus ES300 3.0L",title:"Battery dead overnight / alternator not charging",part:"13878",partName:"Group 24F AGM Battery / 100A Alternator",pickup:169.99,ship:142.00,safety:"Disconnect negative terminal first, reconnect last; avoid shorting wrench to body ground.",tools:["Safety glasses and gloves","Battery terminal wrench","Digital multimeter","Memory saver (optional)","Battery hold-down tool"],causes:["Aged or internally failed battery","Parasitic electrical draw while parked","Loose/corroded battery connections","Alternator or charging-circuit fault"],steps:["Inspect battery case and terminals; do not handle a swollen, leaking, or damaged battery.","With engine off, check terminal tightness and corrosion; disconnect negative first if servicing.","Have the battery load-tested and charging system tested before buying parts.","If replacing the battery, verify Group 24F fitment, terminal orientation, and hold-down dimensions.","Reconnect positive first and negative last; secure the battery and verify charging operation."],estSalvageNote:"Battery recycling centers and independent auto-electric shops may offer tested remanufactured alternators. Buy batteries new and verify warranty.",sanityCheck:"Confirm whether the needed item is the Group 24F AGM battery or 100A alternator; these are different components. Match battery group, polarity, capacity, and alternator specifications by VIN."},
-{id:6,category:"Auto",type:"2015 Honda CR-V 2.4L",title:"Overheating at idle",part:"14308",partName:"180F Thermostat & Gasket Kit",pickup:26.49,ship:18.95,safety:"Never open radiator cap on a hot engine; support raised vehicle with jack stands.",tools:["Coolant-safe drain pan","Correct coolant","Socket set","Pliers","Jack stands and wheel chocks","Safety gloves"],causes:["Cooling fan not operating at idle","Low coolant or external leak","Thermostat stuck closed","Radiator restriction or water-pump issue"],steps:["Stop driving if temperature rises; let engine cool fully before inspection.","Never remove a hot radiator cap. Check coolant level only when cold.","Inspect for leaks and verify radiator/condenser fans operate when commanded.","Have the cooling system pressure-tested and thermostat operation checked.","Replace a confirmed faulty thermostat with the correct gasket and refill/bleed per service procedure."],estSalvageNote:"Use a new thermostat and gasket from a reputable parts source. A salvage cooling fan may be considered only after electrical and fitment testing.",sanityCheck:"Match thermostat temperature rating, housing shape, seal/gasket, and exact engine fitment. Confirm the thermostat is the diagnosed fault before replacing."},
-{id:7,category:"Auto",type:"2016 Ford F-150 3.5L",title:"Brake squeal at low speed",part:"D1790",partName:"Front Ceramic Brake Pad Set",pickup:54.99,ship:39.95,safety:"Use wheel chocks and rated jack stands—never rely on a jack alone; pump brake pedal before driving.",tools:["Wheel chocks","Rated jack stands and floor jack","Lug wrench","Brake caliper tool","Torque wrench","Eye protection"],causes:["Brake pad wear indicator contacting rotor","Glazed pads or rotor surface","Dust, debris, or missing/incorrect hardware","Sticking caliper or uneven pad wear"],steps:["If braking feels weak, pedal changes, or grinding occurs, do not drive; arrange service.","Park on level ground, chock wheels, and use rated jack stands at approved lift points.","Inspect pad thickness, rotor condition, caliper slide movement, and hardware.","Confirm the correct axle and brake package before selecting replacement pads.","Install pads and hardware using vehicle service specifications and torque values.","Pump the brake pedal until firm before moving; perform a cautious low-speed check in a safe area."],estSalvageNote:"Do not use salvaged brake pads. Ask an independent brake shop to inspect rotors and calipers and source new, correctly matched pads.",sanityCheck:"Match front axle fitment, pad shape, backing plate, wear sensor provisions, and brake package. Compare all hardware with the removed set."},
-{id:8,category:"Appliance",type:"Top-load Washer",title:"Washer won't drain",part:"W10876600",partName:"OEM Drain Pump Assembly",pickup:49.99,ship:32.50,safety:"Unplug washer and close hot/cold water supply valves before tilting cabinet.",tools:["Towels and shallow pan","Nut driver set","Pliers","Work gloves","Flashlight"],causes:["Clogged drain hose or pump filter","Foreign object jammed in pump","Kinked or blocked drain hose","Failed drain pump or wiring issue"],steps:["Unplug washer and close both water supply valves.","Prepare towels and a shallow pan for residual water.","Inspect the drain hose for kinks and accessible clogs; follow the model manual for filter access.","Check the pump area for foreign objects only when safely accessible and disconnected.","Compare replacement pump connector, mounting points, and hose ports before installation.","Reassemble, restore water and power, then run a supervised drain test."],estSalvageNote:"Appliance repair shops may have tested reclaimed pumps, but ask about return terms. A new OEM-equivalent pump is generally the safer choice.",sanityCheck:"Match model compatibility, electrical connector, mounting tabs, impeller housing, and inlet/outlet orientation."},
-{id:9,category:"Appliance",type:"Electric Dryer",title:"Dryer runs with no heat",part:"279838",partName:"Heating Element & Thermal Fuse Kit",pickup:39.99,ship:24.99,safety:"Unplug 240V cord or flip double-pole breaker before removing rear panel.",tools:["Multimeter","Nut driver set","Work gloves","Vacuum and soft brush","Flashlight"],causes:["Restricted vent or lint buildup","Blown thermal fuse from overheating","Failed heating element","Power supply or control issue"],steps:["Disconnect the dryer from its 240V supply or switch off the double-pole breaker.","Clean the lint screen and inspect the exhaust duct for blockage or crushing.","With power isolated, inspect accessible heater and fuse wiring for damage.","Have continuity and supply checks performed safely; replace only a confirmed failed component.","Compare the kit terminals and mounting shape, then reassemble all panels and ducting.","Restore power and test while monitoring airflow and exhaust."],estSalvageNote:"A local appliance parts counter may test a removed element or source a compatible kit. Do not bypass a thermal fuse.",sanityCheck:"Match element dimensions, terminal style, mounting bracket, fuse rating, and exact dryer model. Never substitute or bypass a safety fuse."},
-{id:10,category:"Appliance",type:"French-door Fridge",title:"Fridge warm, freezer cold",part:"WR60X10307",partName:"Evaporator Fan Motor",pickup:44.99,ship:29.00,safety:"Unplug refrigerator before accessing evaporator cover.",tools:["Screwdriver set","Nut driver","Flashlight","Soft cloth","Work gloves"],causes:["Evaporator fan not running","Air passages blocked by frost or food","Door gasket or door-switch issue","Defrost system or control fault"],steps:["Move food to safe cold storage if refrigerator temperature is rising.","Unplug refrigerator before removing any evaporator cover.","Check for blocked vents and visible frost buildup; do not chip ice with sharp tools.","Inspect fan blade for obstruction and check whether the motor is damaged.","Confirm the motor part number and connector against the model before replacement.","Reinstall covers, reconnect power, and verify airflow and temperatures over time."],estSalvageNote:"Independent appliance parts suppliers may offer tested fan motors. Verify model compatibility and return policy before purchasing.",sanityCheck:"Match motor voltage, connector, shaft/blade interface, rotation, mounting points, and exact refrigerator model."}
-];
-const stores={Auto:{name:"O'Reilly Auto Parts",address:"950 W Center St, Greenwood, AR 72936",phone:"4799968955",icon:"🚗"},House:{name:"The Home Depot",address:"5101 Phoenix Ave, Fort Smith, AR 72903",phone:"4796495888",icon:"🏠"},Appliance:{name:"Lowe's Home Improvement",address:"8001 Rogers Ave, Fort Smith, AR 72903",phone:"4794526000",icon:"🔧"}};
-const $=id=>document.getElementById(id);let activeCat="House",activeId=1,photoData="",logFilter="All";
-const getClicks=()=>JSON.parse(localStorage.getItem("snapfix_clicks")||"[]");
-function logClick(action,extra={}){const a=getClicks();a.push({action,repairId:activeId,part:current().part,category:current().category,at:new Date().toISOString(),...extra});localStorage.setItem("snapfix_clicks",JSON.stringify(a));renderAnalytics()}
-function current(){return repairs.find(r=>r.id===activeId)}
-function setView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="parts")renderParts();if(v==="pro")renderPro();if(v==="logbook")renderLog()}
-function categorySet(cat){activeCat=cat;document.querySelectorAll("#categoryPills .pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));const list=repairs.filter(r=>r.category===cat);activeId=list[0].id;renderDiagnose();renderParts()}
-function renderDiagnose(){const r=current();$("repairSelect").innerHTML=repairs.filter(x=>x.category===activeCat).map(x=>`<option value="${x.id}">${x.type} — ${x.title}</option>`).join("");$("repairSelect").value=r.id;$("quickPicks").innerHTML=repairs.filter(x=>x.category===activeCat).map(x=>`<button class="chip" data-id="${x.id}">${x.title}</button>`).join("");$("safetyText").textContent=r.safety;$("causes").innerHTML=r.causes.map(x=>`<li>${x}</li>`).join("");$("tools").innerHTML=r.tools.map(x=>`<label class="checkrow"><input type="checkbox"><span>${x}</span></label>`).join("");$("steps").innerHTML=r.steps.map((x,i)=>`<label class="checkrow step"><input type="checkbox" data-step="${i}"><span>${i+1}. ${x}</span></label>`).join("");$("stepCount").textContent=`0 / ${r.steps.length} complete`;$("stepProgress").style.width="0%";$("sanityText").textContent=r.sanityCheck;$("sanityCheck").checked=false;$("modelInput").value=r.type;$("symptomInput").value=r.title;document.querySelectorAll("#quickPicks button").forEach(b=>b.addEventListener("click",()=>selectRepair(+b.dataset.id)));$("steps").querySelectorAll("input").forEach(c=>c.addEventListener("change",updateProgress))}
-function updateProgress(){const all=[...$("steps").querySelectorAll("input")],n=all.filter(x=>x.checked).length;$("stepCount").textContent=`${n} / ${all.length} complete`;$("stepProgress").style.width=(n/all.length*100)+"%";all.forEach(x=>x.closest(".step").classList.toggle("done",x.checked))}
-function selectRepair(id){activeId=id;activeCat=current().category;document.querySelectorAll("#categoryPills .pill").forEach(b=>b.classList.toggle("active",b.dataset.cat===activeCat));renderDiagnose();renderParts()}
-function renderParts(){const r=current();$("partSelect").innerHTML=repairs.map(x=>`<option value="${x.id}">${x.category} · ${x.type} — ${x.part}</option>`).join("");$("partSelect").value=r.id;$("partNumber").textContent=r.part;$("partName").textContent=r.partName;$("partCategory").textContent=r.category;$("pickupPrice").innerHTML=`$${r.pickup.toFixed(2)} <small>Est.</small>`;$("shipPrice").innerHTML=`$${r.ship.toFixed(2)} <small>Est.</small>`;$("shipCardPrice").textContent=`$${r.ship.toFixed(2)} Est.`;$("salvageNote").textContent=r.estSalvageNote;const s=stores[r.category];$("storeCard").innerHTML=`<div class="storeicon">${s.icon}</div><div class="grow"><b>${s.name}</b><div class="small muted">${s.address}</div><div class="small"><a href="tel:${s.phone}">${s.phone}</a></div></div>`;$("storeCall").href="tel:"+s.phone;$("storeMap").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.name+" "+s.address);$("storeCall").onclick=()=>logClick("store_call");$("storeMap").onclick=()=>logClick("store_directions");renderAnalytics()}
-function renderAnalytics(){const a=getClicks();$("analytics").innerHTML=`<p class="small muted">${a.length} recorded actions on this device.</p>`+(a.length?a.slice().reverse().slice(0,20).map(x=>`<div class="entry small"><b>${x.action}</b> · ${x.part}<div class="muted">${new Date(x.at).toLocaleString()}</div></div>`).join(""):'<p class="empty">No activity recorded yet.</p>')}
-function trade(r){if(r.category==="Auto")return"Mechanic";if(r.category==="Appliance")return"Appliance Tech";return r.type==="Plumbing"?"Plumbing":r.type==="Electrical"?"Electrical":r.type==="HVAC"?"HVAC":"Handyman"}
-function renderPro(){const r=current();$("tradeTag").textContent=trade(r);$("proModel").value=$("modelInput").value||r.type;$("proSymptom").value=$("symptomInput").value||r.title;$("proPart").value=r.part;$("proZip").value=$("zip").value;if(photoData){$("proPhotoWrap").innerHTML=`<img class="preview" alt="Repair photo" src="${photoData}">`}else $("proPhotoWrap").innerHTML='<p class="small muted">No photo attached.</p>';const summary=makeSummary();$("smsLink").href="sms:?&body="+encodeURIComponent(summary);$("emailLink").href="mailto:?subject="+encodeURIComponent("Repair help: "+r.title)+"&body="+encodeURIComponent(summary);$("smsLink").onclick=()=>logClick("pro_lead",{channel:"sms"});$("emailLink").onclick=()=>logClick("pro_lead",{channel:"email"})}
-function makeSummary(){const r=current();return `Snap & Fix repair request\nTrade: ${trade(r)}\nCategory: ${r.category}\nModel / vehicle: ${$("proModel").value}\nSymptom: ${$("proSymptom").value}\nPart: ${$("proPart").value}\nZIP: ${$("proZip").value}\nSafety note: ${r.safety}\nAdditional details: ${$("proExtra").value||"None provided"}\nPhoto attached in app: ${photoData?"Yes":"No"}`}
-function renderLog(){const a=JSON.parse(localStorage.getItem("snapfix_logbook")||"[]");const filtered=a.filter(x=>logFilter==="All"||x.category===logFilter);$("totalSpent").textContent="$"+a.reduce((n,x)=>n+(+x.cost||0),0).toFixed(2);$("entryCount").textContent=a.length+" entries";$("entries").innerHTML=filtered.length?filtered.slice().reverse().map(x=>`<div class="entry"><div class="row between"><b>${escapeHtml(x.title)}</b><b>$${(+x.cost).toFixed(2)}</b></div><div class="row between small muted"><span>${x.category} · ${x.date}</span><button class="btn danger" style="min-height:36px;padding:5px 10px" data-del="${x.id}">Delete</button></div></div>`).join(""):'<div class="empty">No entries in this filter.</div>';$("entries").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const next=a.filter(x=>x.id!==b.dataset.del);localStorage.setItem("snapfix_logbook",JSON.stringify(next));renderLog()})}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("zip").value=localStorage.getItem("snapfix_zip")||"72936";$("zip").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,5);localStorage.setItem("snapfix_zip",e.target.value);$("proZip").value=e.target.value});
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.view));
-document.querySelectorAll("#categoryPills .pill").forEach(b=>b.onclick=()=>categorySet(b.dataset.cat));
-$("repairSelect").onchange=e=>selectRepair(+e.target.value);$("partSelect").onchange=e=>selectRepair(+e.target.value);
-$("toParts").onclick=()=>{setView("parts");logClick("diagnose_to_parts")};$("toPro").onclick=()=>{setView("pro");logClick("diagnose_to_pro")};
-$("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return;const reader=new FileReader();reader.onload=()=>{photoData=reader.result;$("photoPreview").src=photoData;$("photoPreview").classList.remove("hidden");$("removePhoto").classList.remove("hidden")};reader.readAsDataURL(f)};
-$("removePhoto").onclick=()=>{photoData="";$("photoInput").value="";$("photoPreview").classList.add("hidden");$("removePhoto").classList.add("hidden")};
-$("shipLog").onclick=()=>{logClick("ship_interest");$("shipLog").textContent="Interest logged ✓"};$("salvageLog").onclick=()=>{logClick("salvage_inquiry");$("salvageLog").textContent="Inquiry logged ✓"};
-$("exportClicks").onclick=()=>{const blob=new Blob([JSON.stringify(getClicks(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="snapfix_clicks.json";a.click();URL.revokeObjectURL(url)};
-$("clearClicks").onclick=()=>{if(confirm("Clear click analytics on this device?")){localStorage.removeItem("snapfix_clicks");renderAnalytics()}};
-document.querySelectorAll("#logFilters .pill").forEach(b=>b.onclick=()=>{logFilter=b.dataset.filter;document.querySelectorAll("#logFilters .pill").forEach(x=>x.classList.toggle("active",x===b));renderLog()});
-$("addEntry").onclick=()=>{const title=$("entryTitle").value.trim(),cost=Number($("entryCost").value);if(!title||!Number.isFinite(cost)||cost<0){alert("Enter a repair description and a valid amount.");return}const a=JSON.parse(localStorage.getItem("snapfix_logbook")||"[]");a.push({id:Date.now().toString(),title,category:$("entryCategory").value,cost,date:new Date().toLocaleDateString()});localStorage.setItem("snapfix_logbook",JSON.stringify(a));$("entryTitle").value="";$("entryCost").value="";renderLog()};
-$("copySummary").onclick=async()=>{try{await navigator.clipboard.writeText(makeSummary());$("copySummary").textContent="Copied ✓";logClick("pro_lead",{channel:"copy"})}catch(e){const t=document.createElement("textarea");t.value=makeSummary();document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();$("copySummary").textContent="Copied ✓";logClick("pro_lead",{channel:"copy"})}};
-if(!localStorage.getItem("snapfix_logbook"))localStorage.setItem("snapfix_logbook",JSON.stringify([{id:"seed-1",title:"Replaced kitchen faucet aerator",category:"House",cost:8.49,date:"12/18/2026"},{id:"seed-2",title:"Oil and filter service",category:"Auto",cost:42.75,date:"12/22/2026"}]));
-activeId=repairs.find(r=>r.category===activeCat).id;renderDiagnose();renderParts();renderLog();
+(function () {
+  const PRESETS = [
+    {
+      id: "house-ptrap",
+      category: "House",
+      assetLabel: "Under-sink P-trap (Plumbing)",
+      symptom: "Slow leak under sink",
+      partNumber: "PP9704",
+      partName: "1-1/2 in. slip-joint washer & P-trap kit",
+      estPickupPrice: "$9.98",
+      estShipPrice: "$8.49",
+      estSalvageNote: "Check local plumbing supply counter for brass or heavy-duty tubular traps.",
+      safetyWarning: "Shut off sink angle stops and place a bucket underneath before loosening slip nuts.",
+      tools: ["Bucket & towels", "Channel-lock pliers", "Flashlight"],
+      causes: ["Loose slip-joint nut", "Cracked or flattened beveled washer", "Misaligned tailpiece"],
+      steps: [
+        "Place bucket under trap and dry fittings.",
+        "Unscrew both slip nuts by hand or light pliers pressure.",
+        "Clean pipe threads and match beveled washer orientation.",
+        "Hand-tighten nuts, then snug 1/4 turn and run water to check."
+      ],
+      sanityCheck: "Match pipe diameter (1-1/2 in. kitchen vs. 1-1/4 in. bath) and washer bevel direction against the old parts."
+    },
+    {
+      id: "house-gfci",
+      category: "House",
+      assetLabel: "GFCI outlet (Electrical)",
+      symptom: "Outlet won't reset",
+      partNumber: "GFTR15-W",
+      partName: "15A Tamper-Resistant GFCI Receptacle",
+      estPickupPrice: "$19.97",
+      estShipPrice: "$16.50",
+      estSalvageNote: "Local electrical supply houses stock 15A and 20A weather-resistant units.",
+      safetyWarning: "Turn off branch breaker and verify zero voltage with a non-contact tester before touching wires.",
+      tools: ["Non-contact voltage tester", "Insulated screwdriver", "Wire strippers"],
+      causes: ["Downstream moisture or tripped load", "LINE and LOAD wires swapped", "Failed internal GFCI relay"],
+      steps: [
+        "Test outlet with voltage tester after flipping breaker off.",
+        "Label LINE vs. LOAD wires before disconnecting.",
+        "Land LINE on LINE terminals and tighten screws firmly.",
+        "Restore breaker and press TEST then RESET."
+      ],
+      sanityCheck: "Confirm circuit rating (15A vs. 20A) and keep LINE and LOAD pairs separated exactly as marked."
+    },
+    {
+      id: "house-hvac",
+      category: "House",
+      assetLabel: "HVAC return filter",
+      symptom: "Weak airflow / frozen evaporator coil",
+      partNumber: "FPR 5",
+      partName: "16x25x1 MERV 8 Pleated Filter",
+      estPickupPrice: "$8.98",
+      estShipPrice: "$7.99",
+      estSalvageNote: "Measure actual slot width and thickness if your return rack is non-standard.",
+      safetyWarning: "Turn system off at thermostat before opening filter rack; let ice melt naturally without scraping.",
+      tools: ["Tape measure", "Flashlight"],
+      causes: ["Clogged return filter", "Closed supply registers", "Low refrigerant charge"],
+      steps: [
+        "Switch thermostat to OFF (fan ON helps thaw ice).",
+        "Slide out old filter and read printed nominal size.",
+        "Install new filter with airflow arrow pointing toward blower.",
+        "Restart cooling once coil is completely dry."
+      ],
+      sanityCheck: "Verify printed dimensions (length x width x thickness) and airflow arrow direction match the old filter."
+    },
+    {
+      id: "auto-impala-belt",
+      category: "Auto",
+      assetLabel: "2014 Chevy Impala 3.6L",
+      symptom: "Serpentine belt squeal / replacement belt too short",
+      partNumber: "K060956 / 6PK2428",
+      partName: "6-rib, 95.6 in. serpentine belt",
+      estPickupPrice: "$34.99",
+      estShipPrice: "$24.79",
+      estSalvageNote: "Compare belt routing diagram under hood; indie parts stores can cross-reference length by millimeter.",
+      safetyWarning: "Engine off and cool; keep hands clear of pulleys; disconnect negative battery terminal.",
+      tools: ["3/8 in. breaker bar or serpentine tool", "Flashlight", "Belt routing photo"],
+      causes: ["Incorrect belt length or rib count", "Belt misrouted off one pulley groove", "Worn tensioner or noisy idler pulley"],
+      steps: [
+        "Snap a photo of the current belt routing before removal.",
+        "Release tensioner smoothly and slip old belt off.",
+        "Spin idler and tensioner pulleys by hand to check for grit or wobble.",
+        "Route new belt across grooved pulleys first, then slip over smooth pulley."
+      ],
+      sanityCheck: "Hold old and new belts side by side pulled flat: confirm exact rib count (6 ribs) and matching total length before forcing it on."
+    },
+    {
+      id: "auto-lexus-battery",
+      category: "Auto",
+      assetLabel: "2000 Lexus ES300 3.0L",
+      symptom: "Battery dead overnight / alternator not charging",
+      partNumber: "13878",
+      partName: "Group 24F AGM Battery / 100A Alternator",
+      estPickupPrice: "$169.99",
+      estShipPrice: "$142.00",
+      estSalvageNote: "Local auto electric rebuilders often test and rebuild Denso alternators for less than retail.",
+      safetyWarning: "Disconnect negative terminal first, reconnect last; avoid shorting wrench to body ground.",
+      tools: ["10mm wrench", "Digital multimeter", "Terminal wire brush"],
+      causes: ["Loose or corroded battery clamps", "Weak battery cell failing overnight", "Alternator output below 13.5V running"],
+      steps: [
+        "Check resting voltage (healthy battery is ~12.6V).",
+        "Clean both posts and clamps until bright metal shows.",
+        "Start engine and measure voltage across posts (expect 13.8V–14.4V).",
+        "Replace battery or alternator based on load and charge readings."
+      ],
+      sanityCheck: "Match battery group size (24F) and positive/negative post orientation before dropping it into the tray."
+    },
+    {
+      id: "auto-crv-thermostat",
+      category: "Auto",
+      assetLabel: "2015 Honda CR-V 2.4L",
+      symptom: "Overheating at idle",
+      partNumber: "14308",
+      partName: "180F Thermostat & Gasket Kit",
+      estPickupPrice: "$26.49",
+      estShipPrice: "$18.95",
+      estSalvageNote: "Use Honda Type 2 blue coolant when topping off and bleeding air.",
+      safetyWarning: "Never open radiator cap on a hot engine; support raised vehicle with jack stands.",
+      tools: ["Drain pan", "10mm socket & ratchet", "Spill-free coolant funnel"],
+      causes: ["Low coolant level or trapped air", "Cooling fan not kicking on at idle", "Thermostat stuck closed"],
+      steps: [
+        "Confirm engine is completely cold before opening cap.",
+        "Check radiator fan operation with A/C switched on.",
+        "Drain enough coolant to drop below thermostat housing and swap thermostat.",
+        "Refill and bleed air with heater set to full hot."
+      ],
+      sanityCheck: "Match thermostat diameter, opening temperature, and jiggle-pin orientation against the removed unit."
+    },
+    {
+      id: "auto-f150-brakes",
+      category: "Auto",
+      assetLabel: "2016 Ford F-150 3.5L",
+      symptom: "Brake squeal at low speed",
+      partNumber: "D1790",
+      partName: "Front Ceramic Brake Pad Set",
+      estPickupPrice: "$54.99",
+      estShipPrice: "$39.95",
+      estSalvageNote: "Inspect rotor lip and inner pad wear on both sides before reassembly.",
+      safetyWarning: "Use wheel chocks and rated jack stands—never rely on a jack alone; pump brake pedal before driving.",
+      tools: ["Jack & rated jack stands", "Socket set", "C-clamp or piston spreader", "Silicone brake grease"],
+      causes: ["Dry caliper slide pins", "Glazed pads or dust buildup", "Pad friction material down to wear indicator"],
+      steps: [
+        "Chock rear wheels, lift front, and set securely on jack stands.",
+        "Remove caliper bolts and support caliper with wire (never hang by hose).",
+        "Clean bracket hardware and apply thin grease to slide pins.",
+        "Compress piston slowly, fit new pads, torque bolts, and pump pedal."
+      ],
+      sanityCheck: "Compare backing-plate ears and inner/outer pad shapes against the old pads before pressing pistons back."
+    },
+    {
+      id: "app-washer-pump",
+      category: "Appliance",
+      assetLabel: "Top-load Washer",
+      symptom: "Washer won't drain",
+      partNumber: "W10876600",
+      partName: "OEM Drain Pump Assembly",
+      estPickupPrice: "$49.99",
+      estShipPrice: "$32.50",
+      estSalvageNote: "Local appliance parts counters match exact Whirlpool/Maytag tags on the spot.",
+      safetyWarning: "Unplug washer and close hot/cold water supply valves before tilting cabinet.",
+      tools: ["Wet/dry vac or shallow pan", "Nut driver set", "Pliers"],
+      causes: ["Kinked drain hose behind washer", "Coin or sock blocking pump impeller", "Burned-out drain pump motor"],
+      steps: [
+        "Unplug washer and bail out standing tub water.",
+        "Check drain hose loop for kinks or lint plugs.",
+        "Access pump underneath and inspect impeller for debris.",
+        "Swap pump assembly if impeller is clear and windings fail continuity."
+      ],
+      sanityCheck: "Match hose port sizes, mounting tabs, and electrical plug keying against the old drain pump."
+    },
+    {
+      id: "app-dryer-heat",
+      category: "Appliance",
+      assetLabel: "Electric Dryer",
+      symptom: "Dryer runs with no heat",
+      partNumber: "279838",
+      partName: "Heating Element & Thermal Fuse Kit",
+      estPickupPrice: "$39.99",
+      estShipPrice: "$24.99",
+      estSalvageNote: "Clean the full wall vent duct before powering back up or the new thermal fuse will blow again.",
+      safetyWarning: "Unplug 240V cord or flip double-pole breaker before removing rear panel.",
+      tools: ["1/4 in. nut driver", "Multimeter (continuity)", "Vent brush"],
+      causes: ["Clogged exhaust vent tripping thermal fuse", "Half-tripped double-pole 240V breaker", "Broken heating element coil"],
+      steps: [
+        "Unplug dryer and pull away from wall to inspect vent duct.",
+        "Test thermal fuse and element terminals for continuity.",
+        "Replace failed kit parts and re-seat spade connectors tightly.",
+        "Clear lint duct all the way to the exterior hood."
+      ],
+      sanityCheck: "Compare terminal layout and bracket tab positions on the new element housing before bolting it in."
+    },
+    {
+      id: "app-fridge-fan",
+      category: "Appliance",
+      assetLabel: "French-door Fridge",
+      symptom: "Fridge warm, freezer cold",
+      partNumber: "WR60X10307",
+      partName: "Evaporator Fan Motor",
+      estPickupPrice: "$44.99",
+      estShipPrice: "$29.00",
+      estSalvageNote: "Verify model sticker inside fresh-food wall before ordering plug-in fan harnesses.",
+      safetyWarning: "Unplug refrigerator before accessing evaporator cover.",
+      tools: ["1/4 in. nut driver", "Hair dryer (low heat) or warm towels", "Flashlight"],
+      causes: ["Frost blocking airflow damper", "Ice binding evaporator fan blade", "Failed evaporator fan motor"],
+      steps: [
+        "Unplug fridge and remove freezer baskets and rear panel.",
+        "Melt any heavy frost buildup gently with warm air.",
+        "Spin fan blade by hand and check harness plug.",
+        "Install matching fan motor and re-seat panel gasket."
+      ],
+      sanityCheck: "Match wire count, connector plug shape, and shaft length against the removed fan motor."
+    }
+  ];
+
+  const STORES = {
+    Auto: {
+      name: "O'Reilly Auto Parts (Greenwood)",
+      addr: "950 W Center St, Greenwood, AR 72936",
+      tel: "4799968955",
+      phoneLabel: "(479) 996-8955",
+      links: (q) => [
+        { label: "Search O'Reilly Auto Parts", url: "https://www.oreillyauto.com/search?q=" + encodeURIComponent(q) },
+        { label: "Search AutoZone", url: "https://www.autozone.com/searchresult?searchText=" + encodeURIComponent(q) },
+        { label: "Search RockAuto", url: "https://www.rockauto.com/en/partsearch/?partnum=" + encodeURIComponent(q) }
+      ],
+      salvageLabel: "Search Salvage & Auto Supply near ZIP",
+      salvageUrl: (q, z) => "https://www.google.com/search?q=" + encodeURIComponent("auto salvage parts " + q + " near " + z)
+    },
+    House: {
+      name: "The Home Depot (Fort Smith)",
+      addr: "5101 Phoenix Ave, Fort Smith, AR 72903",
+      tel: "4796495888",
+      phoneLabel: "(479) 649-5888",
+      links: (q) => [
+        { label: "Search The Home Depot", url: "https://www.homedepot.com/s/" + encodeURIComponent(q) },
+        { label: "Search Lowe's", url: "https://www.lowes.com/search?searchTerm=" + encodeURIComponent(q) }
+      ],
+      salvageLabel: "Search Local Hardware & Plumbing Supply near ZIP",
+      salvageUrl: (q, z) => "https://www.google.com/search?q=" + encodeURIComponent("plumbing electrical hardware supply " + q + " near " + z)
+    },
+    Appliance: {
+      name: "Lowe's Home Improvement (Fort Smith)",
+      addr: "8001 Rogers Ave, Fort Smith, AR 72903",
+      tel: "4794526000",
+      phoneLabel: "(479) 452-6000",
+      links: (q) => [
+        { label: "Search RepairClinic", url: "https://www.repairclinic.com/Shop-For-Parts?query=" + encodeURIComponent(q) },
+        { label: "Search Lowe's", url: "https://www.lowes.com/search?searchTerm=" + encodeURIComponent(q) },
+        { label: "Search The Home Depot", url: "https://www.homedepot.com/s/" + encodeURIComponent(q) }
+      ],
+      salvageLabel: "Search Appliance Parts Supply near ZIP",
+      salvageUrl: (q, z) => "https://www.google.com/search?q=" + encodeURIComponent("appliance parts store " + q + " near " + z)
+    }
+  };
+
+  function safeParse(raw, fallback) {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed == null ? fallback : parsed;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  let state = {
+    zip: localStorage.getItem("snapfix_zip") || "72936",
+    category: "House",
+    activePlan: null,
+    doneSteps: {},
+    sanityDone: false,
+    photoDataUrl: "",
+    logFilter: "All",
+    clicks: safeParse(localStorage.getItem("snapfix_clicks"), []),
+    logs: safeParse(localStorage.getItem("snapfix_logbook"), [
+      { id: "seed-1", category: "House", date: "2026-11-18", asset: "Hallway HVAC Return", part: "FPR 5 (16x25x1)", cost: 8.98, notes: "Replaced filter before winter heating." },
+      { id: "seed-2", category: "Auto", date: "2026-12-09", asset: "2014 Chevy Impala 3.6L", part: "K060956", cost: 34.99, notes: "Checked old vs. new belt length flat before install." }
+    ])
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
+
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function logClick(type, query) {
+    state.clicks.push({
+      type,
+      category: state.category,
+      partNumber: query || "",
+      zip: state.zip,
+      timestamp: new Date().toISOString()
+    });
+    localStorage.setItem("snapfix_clicks", JSON.stringify(state.clicks));
+    if ($("analyticsPanel").style.display === "block") renderAnalytics();
+  }
+
+  function buildSmartPlan(cat, asset, part, symptom) {
+    const combined = (asset + " " + part + " " + symptom).toLowerCase();
+    let safety = "Confirm power or fuel is isolated, wear eye protection, and test safely before closing panels.";
+    if (combined.includes("gas") || combined.includes("smell")) {
+      safety = "If you smell gas, leave the building immediately without flipping switches and call your gas utility from outside.";
+    } else if (cat === "House") {
+      if (combined.includes("outlet") || combined.includes("breaker") || combined.includes("wire") || combined.includes("switch") || combined.includes("light")) {
+        safety = "Turn off the branch breaker and verify zero voltage with a non-contact tester before touching any wires.";
+      } else {
+        safety = "Shut off the nearest water supply valve (or main valve) and put a bucket and towels underneath before loosening fittings.";
+      }
+    } else if (cat === "Auto") {
+      if (combined.includes("coolant") || combined.includes("radiator") || combined.includes("overheat") || combined.includes("thermostat")) {
+        safety = "Never open the radiator cap on a hot engine. Wait until completely cool and use rated jack stands if lifting.";
+      } else if (combined.includes("brake") || combined.includes("wheel") || combined.includes("suspension") || combined.includes("rotor")) {
+        safety = "Use wheel chocks and rated jack stands on level pavement — never rely on a jack alone. Pump brake pedal before driving.";
+      } else {
+        safety = "Engine off and cool; keep hands and loose sleeves clear of pulleys and fans; disconnect negative battery terminal first.";
+      }
+    } else if (cat === "Appliance") {
+      safety = "Unplug the appliance (or flip the breaker for 240V units) and shut off water or gas supply valves before pulling it out.";
+    }
+
+    const label = asset.trim() || (cat + " item");
+    const sym = symptom.trim() || "Needs inspection / replacement";
+    const pText = part.trim() || (label + " " + sym).trim();
+
+    return {
+      id: "custom-" + Date.now(),
+      isCustom: true,
+      category: cat,
+      assetLabel: label,
+      symptom: sym,
+      partNumber: part.trim(),
+      partName: pText,
+      estPickupPrice: "Check live price",
+      estShipPrice: "Check live price",
+      estSalvageNote: "Call local supply houses or salvage yards with your exact model tag or VIN.",
+      safetyWarning: safety,
+      tools: cat === "Auto"
+        ? ["Socket & wrench set", "Flashlight", "Digital multimeter", "Gloves & safety glasses"]
+        : ["Screwdriver & nut driver set", "Pliers", "Flashlight", "Towels / catch pan"],
+      causes: [
+        "Loose connection, dirty filter, blockage, or blown fuse/breaker",
+        "Worn seal, belt, gasket, or mounting hardware",
+        "Failed primary component (" + pText + ")"
+      ],
+      steps: [
+        "Snap a clear photo of the model sticker/VIN and wire or hose routing before disassembly.",
+        "Isolate power, water, or battery and inspect for obvious leaks, scorch marks, or loose parts.",
+        "Remove the suspected part carefully and compare it side by side with the replacement.",
+        "Reinstall snugly without over-torquing, restore power/supply, and test under normal load."
+      ],
+      sanityCheck: "Compare physical dimensions, mounting bolt holes, connector plug shape, and part markings side by side before installing."
+    };
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + tab));
+    if (tab === "parts") renderParts();
+    if (tab === "logbook") renderLogbook();
+    if (tab === "pro") renderPro();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function renderCategoryUI() {
+    document.querySelectorAll("#catPills .pill").forEach((p) => p.classList.toggle("active", p.dataset.cat === state.category));
+    $("assetLabelEl").textContent =
+      state.category === "House" ? "Fixture / System / Brand" :
+      state.category === "Auto" ? "Year / Make / Model / Engine" :
+      "Appliance Type / Brand / Model Tag";
+    const list = PRESETS.filter((r) => r.category === state.category);
+    $("exampleChips").innerHTML = list.map((r) =>
+      '<button type="button" class="chip ' + (state.activePlan && state.activePlan.id === r.id ? "selected" : "") + '" data-preset="' + r.id + '">' + escapeHtml(r.assetLabel) + '</button>'
+    ).join("");
+    $("exampleChips").querySelectorAll(".chip").forEach((btn) => {
+      btn.onclick = () => {
+        const p = PRESETS.find((x) => x.id === btn.dataset.preset);
+        state.activePlan = p;
+        state.doneSteps = {};
+        state.sanityDone = false;
+        $("assetInput").value = p.assetLabel;
+        $("partInput").value = p.partNumber;
+        $("symptomInput").value = p.symptom;
+        $("partsSearchInput").value = p.partNumber + " " + p.partName;
+        renderCategoryUI();
+        renderPlan();
+      };
+    });
+  }
+
+  function renderPlan() {
+    const p = state.activePlan;
+    if (!p) {
+      $("planOutput").innerHTML = "";
+      return;
+    }
+    const doneCount = p.steps.filter((_, i) => state.doneSteps[i]).length;
+    $("planOutput").innerHTML =
+      '<div class="safety"><strong>Safety Warning</strong>' + escapeHtml(p.safetyWarning) + '</div>' +
+      '<div class="card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+          '<span class="badge">' + escapeHtml(p.category) + '</span>' +
+          '<span class="muted">' + doneCount + '/' + p.steps.length + ' steps done</span>' +
+        '</div>' +
+        '<h2>' + escapeHtml(p.assetLabel) + '</h2>' +
+        '<p class="sub">' + escapeHtml(p.symptom) + '</p>' +
+        '<h3>Likely causes (easiest first)</h3>' +
+        '<ol class="list-clean">' + p.causes.map((c) => '<li>' + escapeHtml(c) + '</li>').join("") + '</ol>' +
+        '<h3>Required tools</h3>' +
+        '<ul class="list-clean">' + p.tools.map((t) => '<li>' + escapeHtml(t) + '</li>').join("") + '</ul>' +
+        '<h3>Repair steps (tap to check off)</h3>' +
+        p.steps.map((s, i) =>
+          '<div class="check-item ' + (state.doneSteps[i] ? "done" : "") + '" data-step="' + i + '">' +
+            '<div class="check-box">' + (state.doneSteps[i] ? "&#10003;" : "") + '</div>' +
+            '<div>' + escapeHtml(s) + '</div>' +
+          '</div>'
+        ).join("") +
+        '<h3 style="margin-top:12px;">Old vs. new part sanity check</h3>' +
+        '<div class="check-item ' + (state.sanityDone ? "done" : "") + '" id="sanityBox">' +
+          '<div class="check-box">' + (state.sanityDone ? "&#10003;" : "") + '</div>' +
+          '<div>' + escapeHtml(p.sanityCheck) + '</div>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn btn-amber" id="goPartsBtn">Check Local Pickup</button>' +
+          '<button type="button" class="btn" id="goProBtn">Send to Local Pro</button>' +
+        '</div>' +
+      '</div>';
+
+    $("planOutput").querySelectorAll("[data-step]").forEach((el) => {
+      el.onclick = () => {
+        const i = el.dataset.step;
+        state.doneSteps[i] = !state.doneSteps[i];
+        renderPlan();
+      };
+    });
+    $("sanityBox").onclick = () => {
+      state.sanityDone = !state.sanityDone;
+      renderPlan();
+    };
+    $("goPartsBtn").onclick = () => {
+      const q = [p.partNumber, p.partName].filter(Boolean).join(" ").trim() || p.assetLabel;
+      $("partsSearchInput").value = q;
+      switchTab("parts");
+    };
+    $("goProBtn").onclick = () => switchTab("pro");
+  }
+
+  function renderParts() {
+    $("partsPresetChips").innerHTML = PRESETS.map((r) =>
+      '<button type="button" class="chip" data-pp="' + r.id + '">' + escapeHtml(r.category) + ': ' + escapeHtml(r.partNumber) + '</button>'
+    ).join("");
+    $("partsPresetChips").querySelectorAll(".chip").forEach((b) => {
+      b.onclick = () => {
+        const p = PRESETS.find((x) => x.id === b.dataset.pp);
+        state.category = p.category;
+        state.activePlan = p;
+        $("partsSearchInput").value = p.partNumber + " " + p.partName;
+        renderCategoryUI();
+        renderParts();
+      };
+    });
+
+    const query = $("partsSearchInput").value.trim() ||
+      (state.activePlan ? (state.activePlan.partNumber || state.activePlan.partName || state.activePlan.assetLabel) : "serpentine belt");
+    const matchedPreset = PRESETS.find((p) =>
+      state.activePlan && state.activePlan.id === p.id && !state.activePlan.isCustom &&
+      query.toLowerCase().includes(p.partNumber.toLowerCase())
+    );
+    const store = STORES[state.category] || STORES.House;
+    const links = store.links(query);
+
+    $("partsCards").innerHTML =
+      '<div class="card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+          '<span class="badge">' + escapeHtml(state.category) + ' Lookup</span>' +
+          '<span class="muted">ZIP ' + escapeHtml(state.zip) + '</span>' +
+        '</div>' +
+        '<h2 style="margin-top:8px;">' + escapeHtml(query) + '</h2>' +
+        '<div class="price-big">' + (matchedPreset ? "Est. " + escapeHtml(matchedPreset.estPickupPrice) : "Check live price") + '</div>' +
+        '<p class="muted" style="margin:4px 0 10px;">Nearest desk: ' + escapeHtml(store.name) + ' &middot; ' + escapeHtml(store.addr) + '</p>' +
+        '<a class="btn btn-amber" href="tel:' + store.tel + '" data-track="call_store">Call ' + escapeHtml(store.phoneLabel) + '</a>' +
+        links.map((l) =>
+          '<a class="btn" style="margin-top:8px;" target="_blank" rel="noopener" href="' + l.url + '" data-track="store_search">' + escapeHtml(l.label) + '</a>'
+        ).join("") +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>Local Salvage &amp; Indie Supply</h2>' +
+        '<p class="muted" style="margin:0 0 10px;">' +
+          (matchedPreset ? escapeHtml(matchedPreset.estSalvageNote) : "Helpful for older models, discontinued brackets, or hard-to-find trim and housings.") +
+        '</p>' +
+        '<a class="btn" target="_blank" rel="noopener" href="' + store.salvageUrl(query, state.zip) + '" data-track="store_search">' +
+          escapeHtml(store.salvageLabel.replace("ZIP", state.zip)) +
+        '</a>' +
+      '</div>';
+
+    $("partsCards").querySelectorAll("[data-track]").forEach((a) => {
+      a.addEventListener("click", () => logClick(a.dataset.track, query));
+    });
+  }
+
+  function renderAnalytics() {
+    const total = state.clicks.length;
+    const storeCount = state.clicks.filter((c) => c.type === "store_search" || c.type === "call_store").length;
+    const proCount = state.clicks.filter((c) => c.type === "pro_lead").length;
+    $("analyticsPanel").innerHTML =
+      '<p class="muted" style="margin:0 0 10px;">Total events: <strong>' + total + '</strong> &middot; Pickup/Store: <strong>' + storeCount + '</strong> &middot; Pro Leads: <strong>' + proCount + '</strong></p>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn" id="exportJsonBtn">Export JSON</button>' +
+        '<button type="button" class="btn" id="clearClicksBtn">Clear</button>' +
+      '</div>';
+    $("exportJsonBtn").onclick = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(JSON.stringify(state.clicks, null, 2));
+      toast("Click JSON copied");
+    };
+    $("clearClicksBtn").onclick = () => {
+      state.clicks = [];
+      localStorage.setItem("snapfix_clicks", "[]");
+      renderAnalytics();
+    };
+  }
+
+  function renderLogbook() {
+    document.querySelectorAll("#logFilterPills .pill").forEach((b) => b.classList.toggle("active", b.dataset.filter === state.logFilter));
+    const filtered = state.logFilter === "All" ? state.logs : state.logs.filter((x) => x.category === state.logFilter);
+    const total = filtered.reduce((sum, x) => sum + (Number(x.cost) || 0), 0);
+    $("logSummary").textContent = filtered.length + " entries · $" + total.toFixed(2) + " logged";
+    $("logList").innerHTML = filtered.map((item) =>
+      '<div class="log-entry">' +
+        '<div class="log-top">' +
+          '<div><span class="badge">' + escapeHtml(item.category) + '</span> <strong>' + escapeHtml(item.asset) + '</strong></div>' +
+          '<button type="button" class="small-btn" data-del="' + item.id + '">Delete</button>' +
+        '</div>' +
+        '<div class="muted" style="margin-top:4px;">' + escapeHtml(item.date) + ' &middot; Part: ' + escapeHtml(item.part || "—") + ' &middot; <strong>$' + (Number(item.cost) || 0).toFixed(2) + '</strong></div>' +
+        (item.notes ? '<div style="margin-top:6px; font-size:14px;">' + escapeHtml(item.notes) + '</div>' : "") +
+      '</div>'
+    ).join("") || '<p class="muted">No entries in this category yet.</p>';
+
+    $("logList").querySelectorAll("[data-del]").forEach((btn) => {
+      btn.onclick = () => {
+        state.logs = state.logs.filter((x) => x.id !== btn.dataset.del);
+        localStorage.setItem("snapfix_logbook", JSON.stringify(state.logs));
+        renderLogbook();
+      };
+    });
+  }
+
+  function renderPro() {
+    const p = state.activePlan || buildSmartPlan(state.category, $("assetInput").value, $("partInput").value, $("symptomInput").value);
+    const trade = p.category === "Auto" ? "Mechanic" : p.category === "Appliance" ? "Appliance Tech" : "Handyman / Plumber / Electrician";
+    $("proTradeBadge").textContent = "Recommended trade: " + trade;
+    $("proPhotoSlot").innerHTML = state.photoDataUrl ? '<img class="photo-preview" src="' + state.photoDataUrl + '" alt="Attached repair photo" />' : "";
+    const text = [
+      "Snap & Fix Quote Request (" + trade + ")",
+      "ZIP: " + state.zip,
+      "Category: " + p.category,
+      "Asset / Model: " + p.assetLabel,
+      "Symptom: " + p.symptom,
+      "Part / Search: " + (p.partNumber || p.partName || "Needs confirmation"),
+      state.photoDataUrl ? "Photo: Attached in app (attach when sending)" : "Photo: None attached"
+    ].join("\n");
+    $("proSummary").value = text;
+    $("smsProLink").href = "sms:?&body=" + encodeURIComponent(text);
+    $("mailProLink").href = "mailto:?subject=" + encodeURIComponent("Repair Quote Request - " + p.assetLabel) + "&body=" + encodeURIComponent(text);
+  }
+
+  $("zipInput").value = state.zip;
+  $("zipInput").addEventListener("input", () => {
+    const clean = $("zipInput").value.replace(/\D/g, "").slice(0, 5);
+    $("zipInput").value = clean;
+    if (clean.length === 5) {
+      state.zip = clean;
+      localStorage.setItem("snapfix_zip", clean);
+    }
+  });
+
+  document.querySelectorAll("nav button").forEach((b) => {
+    b.onclick = () => switchTab(b.dataset.tab);
+  });
+
+  document.querySelectorAll("#catPills .pill").forEach((p) => {
+    p.onclick = () => {
+      state.category = p.dataset.cat;
+      renderCategoryUI();
+    };
+  });
+
+  $("photoInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.photoDataUrl = reader.result;
+      $("photoPreviewWrap").innerHTML =
+        '<img class="photo-preview" src="' + state.photoDataUrl + '" alt="Repair preview" />' +
+        '<button type="button" class="small-btn" id="removePhotoBtn" style="margin-top:6px;">Remove photo</button>';
+      $("removePhotoBtn").onclick = () => {
+        state.photoDataUrl = "";
+        $("photoInput").value = "";
+        $("photoPreviewWrap").innerHTML = "";
+      };
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("buildPlanBtn").onclick = () => {
+    const asset = $("assetInput").value;
+    const part = $("partInput").value;
+    const symptom = $("symptomInput").value;
+    state.activePlan = buildSmartPlan(state.category, asset, part, symptom);
+    state.doneSteps = {};
+    state.sanityDone = false;
+    $("partsSearchInput").value = part.trim() || [asset.trim(), symptom.trim()].filter(Boolean).join(" ");
+    renderCategoryUI();
+    renderPlan();
+    toast("Repair & parts plan ready");
+  };
+
+  $("partsSearchInput").addEventListener("input", renderParts);
+
+  $("toggleAnalyticsBtn").onclick = () => {
+    const panel = $("analyticsPanel");
+    const open = panel.style.display === "block";
+    panel.style.display = open ? "none" : "block";
+    $("toggleAnalyticsBtn").textContent = open ? "Show Click Analytics" : "Hide Click Analytics";
+    if (!open) renderAnalytics();
+  };
+
+  document.querySelectorAll("#logFilterPills .pill").forEach((b) => {
+    b.onclick = () => {
+      state.logFilter = b.dataset.filter;
+      renderLogbook();
+    };
+  });
+
+  $("logDate").value = new Date().toISOString().slice(0, 10);
+  $("prefillLogBtn").onclick = () => {
+    const p = state.activePlan || buildSmartPlan(state.category, $("assetInput").value, $("partInput").value, $("symptomInput").value);
+    $("logCat").value = p.category;
+    $("logAsset").value = p.assetLabel;
+    $("logPart").value = p.partNumber || p.partName;
+    $("logNotes").value = p.symptom;
+    toast("Filled from active repair");
+  };
+
+  $("saveLogBtn").onclick = () => {
+    const asset = $("logAsset").value.trim() || $("assetInput").value.trim() || "General repair";
+    state.logs.unshift({
+      id: "log-" + Date.now(),
+      category: $("logCat").value,
+      date: $("logDate").value || new Date().toISOString().slice(0, 10),
+      asset,
+      part: $("logPart").value.trim() || $("partInput").value.trim(),
+      cost: Number($("logCost").value) || 0,
+      notes: $("logNotes").value.trim()
+    });
+    localStorage.setItem("snapfix_logbook", JSON.stringify(state.logs));
+    $("logAsset").value = "";
+    $("logPart").value = "";
+    $("logCost").value = "";
+    $("logNotes").value = "";
+    renderLogbook();
+    toast("Saved to Logbook");
+  };
+
+  $("copyProBtn").onclick = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText($("proSummary").value);
+    logClick("pro_lead", state.activePlan ? state.activePlan.partName : "custom");
+    toast("Quote summary copied");
+  };
+  $("smsProLink").addEventListener("click", () => logClick("pro_lead", "sms"));
+  $("mailProLink").addEventListener("click", () => logClick("pro_lead", "email"));
+
+  state.activePlan = PRESETS[0];
+  renderCategoryUI();
+  renderPlan();
+})();
 </script>
 </body>
 </html>
